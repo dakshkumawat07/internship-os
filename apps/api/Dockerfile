@@ -1,5 +1,7 @@
 FROM node:20-slim AS builder
 
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 # Copy workspace manifests
@@ -25,6 +27,8 @@ RUN npm --workspace=@internship-os/shared-types run build \
  && npm --workspace=@internship-os/api run build
 
 FROM node:20-slim AS runner
+
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 ENV NODE_ENV=production
