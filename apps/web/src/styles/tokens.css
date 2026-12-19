@@ -1,0 +1,68 @@
+/* =============================================================================
+ * InternshipOS Design Tokens — 1:1 mapping to docs/DESIGN_SYSTEM.md
+ * Visual direction: "The Mark" (Assay / Verification / Foundry)
+ * ============================================================================= */
+
+:root {
+  /* Base locked tokens */
+  --ios-color-primary: #22201d;
+  --ios-color-secondary: #9c7a44;
+  --ios-color-accent: #b5651d;
+  --ios-color-bg: #ede7dc;
+  --ios-color-surface: #e3dccc;
+  --ios-color-text: #211e1a;
+  --ios-color-text-muted: #6e6558;
+  --ios-color-success: #3f6b52;
+  --ios-color-warning: #9c7a44;
+  --ios-color-error: #9c3b2e;
+  --ios-brass-mid: #8c6e54;
+
+  /* Derived semantic tokens */
+  --ios-bg-page: #ede7dc;
+  --ios-bg-page-dark: #22201d;
+  --ios-bg-surface: #e3dccc;
+  --ios-bg-surface-raised: #faf8f2;
+  --ios-bg-surface-sunken: #dad2be;
+  --ios-border-default: #d7cfbc;
+  --ios-border-strong: #b8af9e;
+  --ios-text-primary: #211e1a;
+  --ios-text-secondary: #4a453d;
+  --ios-text-muted: #6e6558;
+  --ios-text-disabled: #a39c8c;
+  --ios-text-on-dark: #ede7dc;
+  --ios-text-on-dark-muted: #b7ac97;
+
+  /* Interactive states */
+  --ios-btn-primary-bg: #22201d;
+  --ios-btn-primary-bg-hover: #302d27;
+  --ios-btn-primary-bg-active: #1a1815;
+  --ios-btn-accent-bg: #b5651d;
+  --ios-btn-accent-bg-hover: #c27430;
+  --ios-btn-accent-bg-active: #9a5419;
+  --ios-focus-ring: #b5651d;
+  --ios-disabled-bg: #b8af9e;
+  --ios-disabled-text: #8c8577;
+
+  /* Semantic tinted pairs */
+  --ios-success-bg: #e4ebe4;
+  --ios-success-border: #9cb5a2;
+  --ios-warning-bg: #efe7d8;
+  --ios-warning-text: #7a5f35;
+  --ios-warning-border: #c9b48a;
+  --ios-error-bg: #f3e2de;
+  --ios-error-border: #d9a79d;
+
+  /* Elevation (emboss + single float shadow) */
+  --ios-emboss-raised: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  --ios-emboss-inset: inset 0 -1px 0 rgba(255, 255, 255, 0.3), inset 0 1px 0 rgba(0, 0, 0, 0.18);
+  --ios-shadow-float: 0 8px 24px rgba(34, 32, 29, 0.18);
+
+  /* Radii (max 8px everywhere) */
+  --ios-radius-none: 0px;
+  --ios-radius-sm: 2px;
+  --ios-radius-md: 4px;
+  --ios-radius-lg: 8px;
+
+  /* Motion curve */
+  --ios-ease-strike: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
