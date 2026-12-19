@@ -1,9 +1,12 @@
 /* =============================================================================
- * InternshipOS Design Tokens — 1:1 mapping to docs/DESIGN_SYSTEM.md
- * Visual direction: "The Mark" (Assay / Verification / Foundry)
+ * InternshipOS Design Tokens — Light & Dark modes tuned to "The Mark"
+ * Visual direction: Assay / Verification / Foundry (bone, obsidian, brass, copper)
  * ============================================================================= */
 
-:root {
+:root,
+html[data-theme='light'] {
+  color-scheme: light;
+
   /* Base locked tokens */
   --ios-color-primary: #22201d;
   --ios-color-secondary: #9c7a44;
@@ -65,4 +68,57 @@
 
   /* Motion curve */
   --ios-ease-strike: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Warm obsidian dark mode — same foundry/assay identity */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ios-color-primary: #ede7dc;
+  --ios-color-secondary: #b99358;
+  --ios-color-accent: #cf7a32;
+  --ios-color-bg: #171512;
+  --ios-color-surface: #22201d;
+  --ios-color-text: #ede7dc;
+  --ios-color-text-muted: #b0a593;
+  --ios-color-success: #6aa882;
+  --ios-color-warning: #d4a65e;
+  --ios-color-error: #e07a6e;
+  --ios-brass-mid: #a07d57;
+
+  --ios-bg-page: #171512;
+  --ios-bg-page-dark: #12100e;
+  --ios-bg-surface: #22201d;
+  --ios-bg-surface-raised: #2a2723;
+  --ios-bg-surface-sunken: #1c1a17;
+  --ios-border-default: #3a352f;
+  --ios-border-strong: #524b42;
+  --ios-text-primary: #ede7dc;
+  --ios-text-secondary: #d4cbb9;
+  --ios-text-muted: #b0a593;
+  --ios-text-disabled: #6f675b;
+  --ios-text-on-dark: #f2ece2;
+  --ios-text-on-dark-muted: #bfb49f;
+
+  --ios-btn-primary-bg: #ede7dc;
+  --ios-btn-primary-bg-hover: #faf8f2;
+  --ios-btn-primary-bg-active: #d7cfbc;
+  --ios-btn-accent-bg: #c26e26;
+  --ios-btn-accent-bg-hover: #d17d34;
+  --ios-btn-accent-bg-active: #a85c1d;
+  --ios-focus-ring: #cf7a32;
+  --ios-disabled-bg: #3a352f;
+  --ios-disabled-text: #7a7266;
+
+  --ios-success-bg: #1e2d24;
+  --ios-success-border: #3f6b52;
+  --ios-warning-bg: #2e2618;
+  --ios-warning-text: #e0b872;
+  --ios-warning-border: #7a5f35;
+  --ios-error-bg: #33201d;
+  --ios-error-border: #873f36;
+
+  --ios-emboss-raised: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --ios-emboss-inset: inset 0 -1px 0 rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(0, 0, 0, 0.4);
+  --ios-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.5);
 }

@@ -38,7 +38,7 @@ export function ScoreTrendChart({ history }: { history: ProgressHistoryPointDto[
                 y1={y}
                 x2={width - padRight}
                 y2={y}
-                stroke={tick === 40 || tick === 85 ? '#B8AF9E' : '#D7CFBC'}
+                stroke={tick === 40 || tick === 85 ? 'var(--ios-border-strong)' : 'var(--ios-border-default)'}
                 strokeDasharray={tick === 40 || tick === 85 ? '4 4' : undefined}
                 strokeWidth="1"
               />
@@ -46,7 +46,7 @@ export function ScoreTrendChart({ history }: { history: ProgressHistoryPointDto[
                 x={padLeft - 8}
                 y={y + 4}
                 textAnchor="end"
-                fill="#6E6558"
+                fill="var(--ios-text-muted)"
                 fontSize="11"
                 fontFamily="IBM Plex Mono, monospace"
               >
@@ -60,7 +60,7 @@ export function ScoreTrendChart({ history }: { history: ProgressHistoryPointDto[
         {history.length > 1 ? (
           <polyline
             fill="none"
-            stroke="#B5651D"
+            stroke="var(--ios-color-accent)"
             strokeWidth="2.5"
             points={polyline}
           />
@@ -76,15 +76,15 @@ export function ScoreTrendChart({ history }: { history: ProgressHistoryPointDto[
                 cx={x}
                 cy={y}
                 r="5.5"
-                fill={pt.coreGateTriggered ? '#9C3B2E' : '#22201D'}
-                stroke="#FAF8F2"
+                fill={pt.coreGateTriggered ? 'var(--ios-color-error)' : 'var(--ios-color-primary)'}
+                stroke="var(--ios-bg-surface-raised)"
                 strokeWidth="2"
               />
               <text
                 x={x}
                 y={y - 11}
                 textAnchor="middle"
-                fill="#211E1A"
+                fill="var(--ios-text-primary)"
                 fontSize="11"
                 fontFamily="IBM Plex Mono, monospace"
               >
@@ -94,7 +94,7 @@ export function ScoreTrendChart({ history }: { history: ProgressHistoryPointDto[
                 x={x}
                 y={height - 10}
                 textAnchor="middle"
-                fill="#6E6558"
+                fill="var(--ios-text-muted)"
                 fontSize="10"
                 fontFamily="IBM Plex Mono, monospace"
               >

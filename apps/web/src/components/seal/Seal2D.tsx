@@ -50,8 +50,8 @@ export function Seal2D({
         cx={cx}
         cy={cy}
         r={72}
-        fill={dark ? '#2A2723' : '#E3DCCC'}
-        stroke={dark ? '#4A453D' : '#B8AF9E'}
+        fill={dark ? '#2A2723' : 'var(--ios-bg-surface)'}
+        stroke={dark ? '#4A453D' : 'var(--ios-border-strong)'}
         strokeWidth="1.5"
       />
 
@@ -61,7 +61,7 @@ export function Seal2D({
         cy={cy}
         r={ringRadius}
         fill="none"
-        stroke={dark ? '#3A3630' : '#D7CFBC'}
+        stroke={dark ? '#3A3630' : 'var(--ios-border-default)'}
         strokeWidth="8"
       />
 
@@ -87,8 +87,8 @@ export function Seal2D({
         cx={cx}
         cy={cy}
         r={46}
-        fill={dark ? '#22201D' : '#FAF8F2'}
-        stroke={coreGateTriggered ? '#9C3B2E' : dark ? '#6E6558' : '#B8AF9E'}
+        fill={dark ? '#22201D' : 'var(--ios-bg-surface-raised)'}
+        stroke={coreGateTriggered ? 'var(--ios-color-error)' : dark ? '#6E6558' : 'var(--ios-border-strong)'}
         strokeWidth={coreGateTriggered ? '2' : '1.25'}
         strokeDasharray={coreGateTriggered ? '6 4' : undefined}
       />

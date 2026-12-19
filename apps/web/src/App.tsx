@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './lib/auth-context';
+import { ThemeProvider } from './lib/theme-context';
 import { Skeleton } from './components/ui/States';
 import { AIAssistantWidget } from './components/assistant/AIAssistantWidget';
 import { LandingPage } from './pages/LandingPage';
@@ -30,8 +31,9 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
 export function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/demo" element={<DemoPage />} />
@@ -90,5 +92,6 @@ export function App() {
         <AIAssistantWidget />
       </BrowserRouter>
     </AuthProvider>
+    </ThemeProvider>
   );
 }

@@ -113,7 +113,7 @@ export function LandingPage() {
       <section ref={heroRef} className="ios-glass-ambient-dark text-ink-on-dark overflow-hidden">
         <div className="mx-auto grid max-w-container items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-12 md:py-24 lg:px-16">
           <ScrollReveal side="left" className="md:col-span-7">
-            <h1 className="font-display text-4xl font-semibold tracking-[-0.01em] text-ink-on-dark sm:text-5xl">
+            <h1 className="font-display text-3xl font-semibold tracking-[-0.01em] text-ink-on-dark sm:text-4xl lg:text-5xl">
               A claimed skill is not the same as demonstrated skill.
             </h1>
             <p className="mt-6 max-w-narrow font-body text-md text-ink-on-dark-muted">

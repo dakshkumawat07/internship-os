@@ -22,7 +22,8 @@
     min-height: 100vh;
     background-color: var(--ios-bg-page);
     color: var(--ios-text-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
+    transition: background-color 220ms ease-out, color 220ms ease-out;
   }
 }
 
@@ -109,6 +110,31 @@
     radial-gradient(ellipse 60% 48% at 15% 18%, rgba(181, 101, 29, 0.12), transparent 65%),
     radial-gradient(ellipse 52% 45% at 85% 76%, rgba(156, 122, 68, 0.14), transparent 62%),
     var(--ios-bg-page);
+}
+
+html[data-theme='dark'] .ios-liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(46, 42, 37, 0.72) 0%,
+    rgba(30, 27, 23, 0.66) 100%
+  );
+  border: 1px solid rgba(237, 231, 220, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 248, 242, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 12px 32px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme='dark'] .ios-glass-ambient {
+  background:
+    radial-gradient(ellipse 58% 46% at 16% 18%, rgba(207, 122, 50, 0.14), transparent 64%),
+    radial-gradient(ellipse 50% 44% at 86% 74%, rgba(156, 122, 68, 0.11), transparent 62%),
+    var(--ios-bg-page);
+}
+
+/* Primary button text contrast automatically flips in dark mode */
+html[data-theme='dark'] .bg-btn-primary.text-ink-on-dark {
+  color: #171512;
 }
 
 .ios-glass-ambient-dark {

@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { SealGlyph } from '../seal/Seal2D';
 import { Button } from '../ui/Button';
 import { ScrollProgressBar } from '../ui/ScrollReveal';
+import { ThemeToggle } from '../ui/ThemeToggle';
 import { useAuth } from '../../lib/auth-context';
 
 export function TopNav({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
@@ -71,12 +72,13 @@ export function TopNav({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-4 lg:gap-6 md:flex">
           {links.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass}>
               {item.label}
             </NavLink>
           ))}
+          <ThemeToggle onDarkHeader={isDark} />
           {user ? (
             <Button variant={isDark ? 'secondary' : 'ghost'} size="sm" onClick={handleLogout}>
               Log out
@@ -90,20 +92,23 @@ export function TopNav({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
           )}
         </nav>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-sm md:hidden"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((prev) => !prev)}
-        >
-          {mobileOpen ? (
-            <X className="h-5 w-5" strokeWidth={1.5} />
-          ) : (
-            <Menu className="h-5 w-5" strokeWidth={1.5} />
-          )}
-        </button>
+        {/* Mobile controls */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle onDarkHeader={isDark} />
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" strokeWidth={1.5} />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1.5} />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile slide-in panel */}

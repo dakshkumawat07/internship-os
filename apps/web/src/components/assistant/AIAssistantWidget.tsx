@@ -147,12 +147,12 @@ export function AIAssistantWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:right-5">
       {/* Animated liquid-glass chat panel */}
       {open ? (
         <section
           aria-label="Assay AI assistant"
-          className="ios-ai-panel ios-liquid-glass flex h-[480px] max-h-[75vh] w-[356px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-lg shadow-float"
+          className="ios-ai-panel ios-liquid-glass flex h-[70vh] max-h-[520px] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-lg shadow-float sm:h-[480px] sm:w-[364px]"
         >
           {/* Header */}
           <div className="ios-liquid-glass-dark flex items-center justify-between gap-3 px-4 py-3 text-ink-on-dark">
@@ -280,7 +280,7 @@ export function AIAssistantWidget() {
             <Sparkles className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           )}
         </span>
-        <span className="relative font-ui text-sm font-medium pr-1">
+        <span className="relative hidden font-ui text-sm font-medium pr-1 sm:inline">
           {open ? 'Close' : 'Assay AI'}
         </span>
       </button>

@@ -7,6 +7,7 @@ import { SkillGapRow } from '../src/components/readiness/SkillGapRow';
 import { AIAssistantWidget } from '../src/components/assistant/AIAssistantWidget';
 import { LandingPage } from '../src/pages/LandingPage';
 import { AuthProvider } from '../src/lib/auth-context';
+import { ThemeProvider } from '../src/lib/theme-context';
 import type { ReadinessAssessmentDto } from '@internship-os/shared-types';
 
 const sampleAssessment: ReadinessAssessmentDto = {
@@ -70,17 +71,39 @@ describe('InternshipOS critical components', () => {
 
   it('renders LandingPage with differentiator and recruiter demo entry', () => {
     render(
-      <AuthProvider>
-        <MemoryRouter>
-          <LandingPage />
-        </MemoryRouter>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <MemoryRouter>
+            <LandingPage />
+          </MemoryRouter>
+        </AuthProvider>
+      </ThemeProvider>
     );
 
     expect(
       screen.getByText('A claimed skill is not the same as demonstrated skill.')
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Explore recruiter demo' })).toBeInTheDocument();
+  });
+
+  it('toggles dark mode and updates document data-theme attribute', async () => {
+    const user = userEvent.setup();
+    render(
+      <ThemeProvider>
+        <AuthProvider>
+          <MemoryRouter>
+            <LandingPage />
+          </MemoryRouter>
+        </AuthProvider>
+      </ThemeProvider>
+    );
+
+    const toggle = screen.getAllByRole('button', { name: /Switch to (dark|light) mode/ })[0];
+    const before = document.documentElement.getAttribute('data-theme');
+    await user.click(toggle);
+    const after = document.documentElement.getAttribute('data-theme');
+    expect(after).not.toBe(before);
+    expect(['light', 'dark']).toContain(after);
   });
 
   it('opens and closes the animated Assay AI assistant panel', async () => {
