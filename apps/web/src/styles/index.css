@@ -22,6 +22,7 @@
     min-height: 100vh;
     background-color: var(--ios-bg-page);
     color: var(--ios-text-primary);
+    overflow-x: hidden;
   }
 }
 
@@ -42,6 +43,113 @@
   );
 }
 
+/* =============================================================================
+ * Liquid Glass Material (warm parchment / smoked obsidian — tuned to The Mark)
+ * ============================================================================= */
+.ios-liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(250, 248, 242, 0.72) 0%,
+    rgba(227, 220, 204, 0.56) 100%
+  );
+  backdrop-filter: blur(18px) saturate(138%);
+  -webkit-backdrop-filter: blur(18px) saturate(138%);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(156, 122, 68, 0.14),
+    0 12px 32px rgba(34, 32, 29, 0.08);
+}
+
+.ios-liquid-glass-dark {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(48, 45, 39, 0.66) 0%,
+    rgba(34, 32, 29, 0.78) 100%
+  );
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  border: 1px solid rgba(237, 231, 220, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 248, 242, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+/* Specular diagonal glass sheen on hover */
+.ios-liquid-sheen {
+  overflow: hidden;
+}
+
+.ios-liquid-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 46%,
+    rgba(181, 101, 29, 0.09) 52%,
+    transparent 74%
+  );
+  transform: translateX(-115%);
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ios-liquid-sheen:hover::before {
+  transform: translateX(115%);
+}
+
+/* Subtle warm optical backdrop wash behind glass panels */
+.ios-glass-ambient {
+  background:
+    radial-gradient(ellipse 60% 48% at 15% 18%, rgba(181, 101, 29, 0.12), transparent 65%),
+    radial-gradient(ellipse 52% 45% at 85% 76%, rgba(156, 122, 68, 0.14), transparent 62%),
+    var(--ios-bg-page);
+}
+
+.ios-glass-ambient-dark {
+  background:
+    radial-gradient(ellipse 58% 50% at 78% 36%, rgba(181, 101, 29, 0.18), transparent 62%),
+    radial-gradient(ellipse 46% 42% at 18% 72%, rgba(156, 122, 68, 0.12), transparent 65%),
+    var(--ios-bg-page-dark);
+}
+
+/* =============================================================================
+ * Side-aware scroll animations (GPU-composited transform + opacity)
+ * ============================================================================= */
+.ios-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ios-reveal[data-side='left'] {
+  transform: translate3d(-44px, 0, 0);
+}
+
+.ios-reveal[data-side='right'] {
+  transform: translate3d(44px, 0, 0);
+}
+
+.ios-reveal[data-side='up'] {
+  transform: translate3d(0, 32px, 0);
+}
+
+.ios-reveal[data-side='scale'] {
+  transform: translate3d(0, 18px, 0) scale(0.95);
+}
+
+.ios-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
 .ios-numeric {
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   font-weight: 400;
@@ -51,6 +159,20 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .ios-reveal,
+  .ios-reveal[data-side='left'],
+  .ios-reveal[data-side='right'],
+  .ios-reveal[data-side='up'],
+  .ios-reveal[data-side='scale'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ios-liquid-sheen::before {
+    display: none;
   }
 
   *,

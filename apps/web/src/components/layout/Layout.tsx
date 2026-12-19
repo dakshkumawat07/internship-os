@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { SealGlyph } from '../seal/Seal2D';
 import { Button } from '../ui/Button';
+import { ScrollProgressBar } from '../ui/ScrollReveal';
 import { useAuth } from '../../lib/auth-context';
 
 export function TopNav({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
@@ -50,13 +51,14 @@ export function TopNav({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
   return (
     <header
       className={[
-        'sticky top-0 z-40 transition-colors duration-150',
-        isDark ? 'bg-page-dark text-ink-on-dark' : 'bg-page-bg text-ink-primary',
-        scrolled
-          ? isDark
-            ? 'border-b border-ink-secondary'
-            : 'border-b border-border-default'
-          : 'border-b border-transparent',
+        'sticky top-0 z-40 transition-all duration-300 relative',
+        isDark
+          ? scrolled
+            ? 'ios-liquid-glass-dark text-ink-on-dark border-x-0 border-t-0 rounded-none'
+            : 'bg-page-dark text-ink-on-dark border-b border-transparent'
+          : scrolled
+            ? 'ios-liquid-glass text-ink-primary border-x-0 border-t-0 rounded-none'
+            : 'bg-page-bg text-ink-primary border-b border-transparent',
       ].join(' ')}
     >
       <div className="mx-auto flex max-w-container items-center justify-between gap-4 px-5 py-2 sm:px-8 lg:px-16">
@@ -142,13 +144,14 @@ export function TopNav({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
           </nav>
         </div>
       ) : null}
+      <ScrollProgressBar />
     </header>
   );
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-page-bg text-ink-primary">
+    <div className="min-h-screen ios-glass-ambient text-ink-primary">
       <TopNav variant="light" />
       <main className="mx-auto max-w-container px-5 py-8 sm:px-8 lg:px-16">{children}</main>
     </div>

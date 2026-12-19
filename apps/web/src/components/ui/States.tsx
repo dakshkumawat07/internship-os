@@ -29,7 +29,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-primary/60 p-4 sm:items-center"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-primary/55 backdrop-blur-sm p-4 sm:items-center"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -38,7 +38,7 @@ export function Modal({
       }}
     >
       <div
-        className={`w-full ${maxWidthClass} rounded-lg border border-border-default bg-surface-raised p-6 shadow-float ios-paper-grain my-8`}
+        className={`w-full ${maxWidthClass} ios-liquid-glass rounded-lg p-6 shadow-float ios-paper-grain my-8`}
       >
         <div className="mb-5 flex items-start justify-between gap-4 border-b border-border-default pb-4">
           <h2 id="modal-title" className="font-display text-2xl font-medium text-ink-primary">

@@ -45,7 +45,7 @@ export function EvidenceToken({
   const canonicalKey = evidence.artifactKeys[0]?.normalizedValue;
 
   return (
-    <article className="flex h-full flex-col rounded-md border border-border-default bg-surface p-5 ios-paper-grain transition-colors duration-150 hover:border-border-strong">
+    <article className="ios-liquid-glass ios-liquid-sheen flex h-full flex-col rounded-md p-5 ios-paper-grain transition-all duration-300 hover:border-border-strong">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-ui font-medium text-ink-secondary">
           <TypeGlyph type={evidence.type} />
