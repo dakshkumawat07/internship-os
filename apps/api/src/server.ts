@@ -1,9 +1,14 @@
 import { assertProductionSecrets, env } from './config/env';
 import { prisma } from './db/prisma';
+import { ensureReferenceDataSeeded } from './db/seed-reference';
 import { createApp } from './app';
 
 async function main() {
   assertProductionSecrets();
+
+  if (env.DATABASE_URL) {
+    await ensureReferenceDataSeeded();
+  }
 
   const app = createApp();
   const server = app.listen(env.PORT, () => {
