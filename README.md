@@ -2,6 +2,10 @@
 
 > A claimed skill is not the same as demonstrated skill.
 
+**Live Demo:** https://internship-os-weld.vercel.app  
+**Recruiter Demo (no login):** https://internship-os-weld.vercel.app/demo  
+**API Health:** https://internship-os-api-production.up.railway.app/health
+
 InternshipOS is an evidence-based internship readiness platform for 1st–3rd year college students. Students submit structured factual evidence (projects, GitHub repositories, hackathons, certificates, and coursework), receive a transparent deterministic readiness assessment against locked target-role frameworks, identify priority skill gaps, and track concrete progress over time.
 
 Recruiters and visitors can explore the full read-only demo at `/demo` without creating an account.
