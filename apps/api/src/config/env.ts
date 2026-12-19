@@ -17,6 +17,9 @@ const envSchema = z.object({
   REFRESH_TOKEN_EXPIRES_DAYS: z.coerce.number().int().min(1).max(90).default(30),
   CORS_ALLOWED_ORIGIN: z.string().default('http://localhost:5173'),
   DEMO_USER_EMAIL: z.string().email().default('demo@internship-os.local'),
+  FREEAI_API_KEY: z.string().trim().optional(),
+  FREEAI_BASE_URL: z.string().url().default('https://www.freeai.com/api/v1'),
+  FREEAI_MODEL: z.string().trim().min(1).default('auto/coding:free'),
 });
 
 const parsed = envSchema.safeParse(process.env);

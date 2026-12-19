@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './lib/auth-context';
 import { Skeleton } from './components/ui/States';
+import { AIAssistantWidget } from './components/assistant/AIAssistantWidget';
 import { LandingPage } from './pages/LandingPage';
 import { DemoPage } from './pages/DemoPage';
 import { LoginPage, SignupPage } from './pages/AuthPages';
@@ -86,6 +87,7 @@ export function App() {
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <AIAssistantWidget />
       </BrowserRouter>
     </AuthProvider>
   );

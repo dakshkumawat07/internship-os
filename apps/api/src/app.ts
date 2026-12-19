@@ -13,6 +13,7 @@ import { runAndPersistReadinessAssessment } from './readiness-engine/readiness.s
 import { actionPlanRouter } from './action-plan/action-plan.routes';
 import { progressRouter } from './progress/progress.routes';
 import { demoRouter } from './demo/demo.routes';
+import { assistantRouter } from './assistant/assistant.routes';
 import { asyncHandler } from './lib/async-handler';
 import { AuthenticatedRequest, requireAuth } from './middleware/auth';
 import { errorHandler } from './middleware/error-handler';
@@ -62,6 +63,7 @@ export function createApp() {
   api.use('/action-plans', actionPlanRouter);
   api.use('/progress', progressRouter);
   api.use('/demo', demoRouter);
+  api.use('/assistant', assistantRouter);
 
   // Alias matching ARCHITECTURE.md §10 rate-limiting note
   const calcSchema = z

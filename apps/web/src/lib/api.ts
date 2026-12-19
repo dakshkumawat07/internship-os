@@ -243,4 +243,34 @@ export const api = {
 
   // Progress
   getProgress: () => request<ProgressSummaryDto>('/progress'),
+
+  // AI Assistant (advisory only — FreeAI OpenAI-compatible backend boundary)
+  getAssistantStatus: () =>
+    request<{ provider: string; model: string; configured: boolean }>(
+      '/assistant/status',
+      {},
+      false
+    ),
+  chatAssistant: (payload: {
+    messages: Array<{ role: 'user' | 'assistant'; content: string }>;
+    context?: {
+      pagePath?: string;
+      targetRole?: string;
+      overallScore?: number;
+      readinessTier?: string;
+    };
+  }) =>
+    request<{
+      reply: string;
+      mode: 'live' | 'fallback';
+      model: string;
+      notice?: string;
+    }>(
+      '/assistant/chat',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+      false
+    ),
 };

@@ -70,4 +70,34 @@ describe('InternshipOS API', () => {
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('INVALID_JSON');
   });
+
+  it('GET /api/v1/assistant/status reports provider and model without leaking secrets', async () => {
+    const res = await request(app).get('/api/v1/assistant/status');
+    expect(res.status).toBe(200);
+    expect(res.body.provider).toBe('freeai');
+    expect(res.body.model).toBe('auto/coding:free');
+    expect(typeof res.body.configured).toBe('boolean');
+    expect(res.body.apiKey).toBeUndefined();
+  });
+
+  it('POST /api/v1/assistant/chat returns structured reply and rejects invalid payloads', async () => {
+    const ok = await request(app)
+      .post('/api/v1/assistant/chat')
+      .send({
+        messages: [{ role: 'user', content: 'How is my EvidenceScore calculated?' }],
+        context: { pagePath: '/app' },
+      });
+    expect(ok.status).toBe(200);
+    expect(typeof ok.body.reply).toBe('string');
+    expect(ok.body.reply.length).toBeGreaterThan(10);
+    expect(['live', 'fallback']).toContain(ok.body.mode);
+
+    const bad = await request(app)
+      .post('/api/v1/assistant/chat')
+      .send({
+        messages: [{ role: 'user', content: 'hi', scoreOverride: 100 }],
+      });
+    expect(bad.status).toBe(400);
+    expect(bad.body.error.code).toBe('VALIDATION_ERROR');
+  });
 });

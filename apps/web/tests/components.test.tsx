@@ -1,8 +1,10 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { ReadinessSummaryPanel } from '../src/components/readiness/ReadinessSummaryPanel';
 import { SkillGapRow } from '../src/components/readiness/SkillGapRow';
+import { AIAssistantWidget } from '../src/components/assistant/AIAssistantWidget';
 import { LandingPage } from '../src/pages/LandingPage';
 import { AuthProvider } from '../src/lib/auth-context';
 import type { ReadinessAssessmentDto } from '@internship-os/shared-types';
@@ -79,5 +81,24 @@ describe('InternshipOS critical components', () => {
       screen.getByText('A claimed skill is not the same as demonstrated skill.')
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Explore recruiter demo' })).toBeInTheDocument();
+  });
+
+  it('opens and closes the animated Assay AI assistant panel', async () => {
+    const user = userEvent.setup();
+    render(
+      <AuthProvider>
+        <MemoryRouter>
+          <AIAssistantWidget />
+        </MemoryRouter>
+      </AuthProvider>
+    );
+
+    const openBtn = screen.getByRole('button', { name: 'Open Assay AI assistant' });
+    await user.click(openBtn);
+    expect(screen.getByLabelText('Assay AI assistant')).toBeInTheDocument();
+    expect(screen.getByText('How is my EvidenceScore calculated?')).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole('button', { name: 'Close AI assistant' })[0]);
+    expect(screen.queryByLabelText('Assay AI assistant')).not.toBeInTheDocument();
   });
 });

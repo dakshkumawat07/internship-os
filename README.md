@@ -12,6 +12,19 @@ Recruiters and visitors can explore the full read-only demo at `/demo` without c
 
 ---
 
+## Key Features
+
+- **Deterministic Readiness Engine** — Pure, isolated TypeScript package scoring projects, repositories, hackathons, and certificates with zero black-box grading.
+- **Assay AI Assistant (App-Wide)** — Floating, context-aware AI guide powered by an OpenAI-compatible FreeAI endpoint (`https://www.freeai.com/api/v1`, model `auto/coding:free`) behind a strict server-side `AIAssistant` interface (`ARCHITECTURE.md` §6). Strictly advisory — it helps explain scores, prioritize gaps, and plan projects, and **never** alters deterministic scores.
+  - Features an animated floating button (breathing brass halo + hover lift/rotate) and smooth spring-like liquid-glass opening animation, context-aware quick prompts, typing indicator, and graceful built-in guide fallback when `FREEAI_API_KEY` is unset.
+- **Warm Liquid Glass UI** — Frosted parchment and smoked obsidian glass surfaces (`.ios-liquid-glass`, `.ios-liquid-glass-dark`) with subtle diagonal specular sheen on hover and warm brass/copper optical ambiance, keeping **The Mark** palette and typography intact.
+- **Side-Aware Scroll Animations** — GPU-composited `ScrollReveal` entrances (`left`, `right`, `up`, `scale`), alternating row/card reveals across landing and demo sections, brushed-brass hairline scroll progress bar, and scroll-linked parallax around the 3D verification seal — all respecting `prefers-reduced-motion`.
+- **3D Verification Seal** — Lazy-loaded Three.js brushed-brass medallion (`2.89 kB` chunk) on the marketing hero with automatic 2D SVG fallback for reduced motion or non-WebGL devices.
+- **Immutable Assessment History** — PostgreSQL triggers protect `ReadinessAssessment`, `SkillAssessment`, `SkillAssessmentEvidence`, and `ScoringConfig` from silent mutation.
+- **Public Recruiter Demo** — Explore Maya Patel's sample Backend Developer Intern profile, evidence consolidation, skill gaps, action plan, and progress trend at `/demo` with zero login required.
+
+---
+
 ## Architecture
 
 Modular-monolith monorepo implementing the specifications in `docs/`:
@@ -19,8 +32,8 @@ Modular-monolith monorepo implementing the specifications in `docs/`:
 - **`packages/shared-types`** — Shared TypeScript DTOs, enums, and Rubric v1 answer types
 - **`packages/config`** — Canonical `ScoringConfig` v1 defaults, locked `mvp-1` role-skill framework (`ADR-027`), and rubric point tables
 - **`packages/readiness-engine`** — Pure, isolated, deterministic scoring engine (zero Express, Prisma, HTTP, or system-clock dependency)
-- **`apps/api`** — Express + TypeScript + Prisma + Zod + Argon2id + JWT REST API with owner-scoped IDOR prevention and immutable snapshot persistence
-- **`apps/web`** — React + TypeScript + Vite + TailwindCSS frontend implementing **The Mark** design system (`docs/DESIGN_SYSTEM.md`), including a lazy-loaded, scroll-driven 3D brushed-brass verification seal on the marketing hero
+- **`apps/api`** — Express + TypeScript + Prisma + Zod + Argon2id + JWT REST API with owner-scoped IDOR prevention, automatic idempotent reference-data seeding on startup, and the server-side `assistant` module (FreeAI OpenAI-compatible proxy)
+- **`apps/web`** — React + TypeScript + Vite + TailwindCSS frontend with **The Mark** palette, warm liquid-glass surfaces, side-aware scroll animations, 3D seal, and global animated **Assay AI** assistant widget
 
 ---
 
@@ -49,6 +62,20 @@ SkillScore    = min(100, max(0, round(S_practical + S_cert)))
 
 ---
 
+## Environment Variables (AI Assistant)
+
+Set these on your API service (Railway / Render / local `.env`) — **never** expose `FREEAI_API_KEY` in the frontend:
+
+```env
+FREEAI_API_KEY="your-freeai-token"
+FREEAI_BASE_URL="https://www.freeai.com/api/v1"
+FREEAI_MODEL="auto/coding:free"
+```
+
+When `FREEAI_API_KEY` is unset, Assay AI automatically falls back to a built-in deterministic coaching guide covering the scoring formula, CORE gates, certificates, and gap prioritization.
+
+---
+
 ## Local Development
 
 ### Prerequisites
@@ -67,7 +94,7 @@ cp .env.example .env
 # 3. Start PostgreSQL (database only)
 docker compose up -d db
 
-# 4. Generate Prisma client, apply migrations, and seed reference + demo data
+# 4. Generate Prisma client, apply migrations, and seed demo data
 npx prisma generate
 npx prisma migrate deploy
 npm run db:seed
@@ -82,7 +109,7 @@ npm run dev:web
 ```bash
 npm run build        # Build shared-types, config, readiness-engine, api, and web
 npm run test:engine  # Pure readiness engine unit & regression tests
-npm run test:api     # URL normalizer, Rubric v1, and Express Supertest suite
+npm run test:api     # URL normalizer, Rubric v1, AI assistant, and Express Supertest suite
 npm run test:web     # React Testing Library component tests
 ```
 
