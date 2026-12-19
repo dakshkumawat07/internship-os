@@ -1,27 +1,40 @@
 {
   "name": "internship-os",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Evidence-based internship readiness platform",
   "engines": {
     "node": ">=20"
   },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "db:format": "npx prisma format",
     "db:validate": "npx prisma validate",
     "db:generate": "npx prisma generate",
     "db:migrate:dev": "npx prisma migrate dev",
     "db:migrate:deploy": "npx prisma migrate deploy",
+    "db:seed": "npx tsx prisma/seed.ts",
+    "build:shared": "npm --workspace=@internship-os/shared-types run build",
+    "build:config": "npm --workspace=@internship-os/config run build",
     "build:engine": "npm --workspace=@internship-os/readiness-engine run build",
+    "build:api": "npm --workspace=@internship-os/api run build",
+    "build:web": "npm --workspace=@internship-os/web run build",
+    "build": "npm run build:shared && npm run build:config && npm run build:engine && npm run build:api && npm run build:web",
+    "dev:api": "npm --workspace=@internship-os/api run dev",
+    "dev:web": "npm --workspace=@internship-os/web run dev",
+    "typecheck": "npm run build:shared && npm run build:config && npm run build:engine && npm --workspace=@internship-os/api run typecheck && npm --workspace=@internship-os/web run typecheck",
     "test:engine": "npm --workspace=@internship-os/readiness-engine run test",
-    "test": "npm run test:engine"
+    "test:api": "npm --workspace=@internship-os/api run test",
+    "test:web": "npm --workspace=@internship-os/web run test",
+    "test": "npm run build:shared && npm run build:config && npm run test:engine && npm run test:api && npm run test:web"
   },
-  "workspaces": [
-    "packages/*"
-  ],
   "devDependencies": {
-    "@types/node": "^26.6.3",
+    "@types/node": "^22.10.0",
     "prisma": "^5.22.0",
+    "tsx": "^4.19.2",
     "typescript": "^5.5.4"
   },
   "dependencies": {
