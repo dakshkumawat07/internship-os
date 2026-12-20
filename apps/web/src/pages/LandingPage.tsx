@@ -7,6 +7,16 @@ import { Seal2D } from '../components/seal/Seal2D';
 import { Button } from '../components/ui/Button';
 import { Panel } from '../components/ui/Panel';
 import { ScrollReveal } from '../components/ui/ScrollReveal';
+import { SideRailMarker } from '../components/ui/SideRailMarker';
+
+const LANDING_SECTIONS = [
+  { id: 'hero', label: 'Overview' },
+  { id: 'difference', label: 'Difference' },
+  { id: 'process', label: 'How it works' },
+  { id: 'roles', label: 'Roles' },
+  { id: 'evidence', label: 'Evidence' },
+  { id: 'trust', label: 'Trust' },
+] as const;
 
 const LazySeal3D = React.lazy(() => import('../components/seal/Seal3D'));
 
@@ -108,9 +118,10 @@ export function LandingPage() {
   return (
     <div className="min-h-screen ios-glass-ambient text-ink-primary">
       <TopNav variant="dark" />
+      <SideRailMarker sections={LANDING_SECTIONS} />
 
       {/* Deliberate dark moment: Hero with liquid glass & scroll-driven verification seal */}
-      <section ref={heroRef} className="ios-glass-ambient-dark text-ink-on-dark overflow-hidden">
+      <section id="hero" ref={heroRef} className="ios-glass-ambient-dark text-ink-on-dark overflow-hidden">
         <div className="mx-auto grid max-w-container items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-12 md:py-24 lg:px-16">
           <ScrollReveal side="left" className="md:col-span-7">
             <h1 className="font-display text-3xl font-semibold tracking-[-0.01em] text-ink-on-dark sm:text-4xl lg:text-5xl">
@@ -167,7 +178,7 @@ export function LandingPage() {
       </section>
 
       {/* Claim vs Evidence differentiator */}
-      <section className="mx-auto max-w-container px-5 py-16 sm:px-8 md:py-24 lg:px-16">
+      <section id="difference" className="ios-below-fold mx-auto max-w-container px-5 py-16 sm:px-8 md:py-24 lg:px-16">
         <div className="grid gap-8 md:grid-cols-2">
           <ScrollReveal side="left">
             <Panel variant="glass" sheen className="h-full p-6 sm:p-8">
@@ -198,7 +209,7 @@ export function LandingPage() {
       </section>
 
       {/* How it works sequence (alternating left/right reveals) */}
-      <section className="border-y border-border-default bg-surface/75 py-16 md:py-24 ios-paper-grain">
+      <section id="process" className="ios-below-fold border-y border-border-default bg-surface/75 py-16 md:py-24 ios-paper-grain">
         <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-16">
           <ScrollReveal side="left">
             <h2 className="font-display text-3xl font-medium text-ink-primary">How it works</h2>
@@ -229,7 +240,7 @@ export function LandingPage() {
       </section>
 
       {/* Role coverage (4 locked MVP roles — left column from left, right column from right) */}
-      <section className="mx-auto max-w-container px-5 py-16 sm:px-8 md:py-24 lg:px-16">
+      <section id="roles" className="ios-below-fold mx-auto max-w-container px-5 py-16 sm:px-8 md:py-24 lg:px-16">
         <ScrollReveal side="up" className="max-w-narrow">
           <h2 className="font-display text-3xl font-medium text-ink-primary">
             Target role coverage
@@ -268,7 +279,7 @@ export function LandingPage() {
       </section>
 
       {/* Evidence types */}
-      <section className="border-t border-border-default bg-surface/75 py-16 md:py-24 ios-paper-grain">
+      <section id="evidence" className="ios-below-fold border-t border-border-default bg-surface/75 py-16 md:py-24 ios-paper-grain">
         <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-16">
           <ScrollReveal side="left">
             <h2 className="font-display text-3xl font-medium text-ink-primary">Evidence types</h2>
@@ -293,7 +304,7 @@ export function LandingPage() {
       </section>
 
       {/* Trust statement & final CTA */}
-      <section className="mx-auto max-w-container px-5 py-16 sm:px-8 md:py-24 lg:px-16">
+      <section id="trust" className="ios-below-fold mx-auto max-w-container px-5 py-16 sm:px-8 md:py-24 lg:px-16">
         <ScrollReveal side="scale" className="mx-auto max-w-narrow">
           <Panel variant="glass" sheen className="p-8 sm:p-12 text-center">
             <div className="ios-brass-rule mx-auto mb-8 h-px w-20" aria-hidden="true" />

@@ -13,6 +13,10 @@ export function EvidencePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [filter, setFilter] = useState<'ALL' | 'PRACTICAL' | 'LEARNING'>('ALL');
+
+  const filteredEvidence =
+    filter === 'ALL' ? evidence : evidence.filter((item) => item.category === filter);
 
   const load = async () => {
     setLoading(true);
@@ -66,6 +70,42 @@ export function EvidencePage() {
 
         {error ? <ErrorState message={error} onRetry={load} /> : null}
 
+        {/* 19. Swipe Tabs for category filtering */}
+        {!loading && evidence.length > 0 ? (
+          <div
+            role="tablist"
+            aria-label="Filter evidence by category"
+            className="ios-chip-scroller inline-flex border-b border-border-default pb-2"
+          >
+            {(['ALL', 'PRACTICAL', 'LEARNING'] as const).map((tab) => {
+              const active = filter === tab;
+              const label =
+                tab === 'ALL'
+                  ? `All (${evidence.length})`
+                  : tab === 'PRACTICAL'
+                    ? `Practical (${evidence.filter((e) => e.category === 'PRACTICAL').length})`
+                    : `Learning (${evidence.filter((e) => e.category === 'LEARNING').length})`;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(tab)}
+                  className={[
+                    'ios-dock-item shrink-0 rounded-sm px-3 py-1.5 text-sm font-ui font-medium transition-all duration-200',
+                    active
+                      ? 'border border-accent/60 bg-accent/15 text-ink-primary'
+                      : 'border border-transparent text-ink-muted hover:text-ink-primary',
+                  ].join(' ')}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+
         {loading ? (
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             <Skeleton className="h-56 w-full" />
@@ -81,7 +121,7 @@ export function EvidencePage() {
           />
         ) : (
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {evidence.map((ev) => (
+            {filteredEvidence.map((ev) => (
               <EvidenceToken key={ev.id} evidence={ev} onDelete={handleDelete} />
             ))}
           </div>

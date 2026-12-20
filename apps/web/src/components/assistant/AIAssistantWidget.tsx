@@ -215,16 +215,16 @@ export function AIAssistantWidget() {
             <div ref={endRef} />
           </div>
 
-          {/* Context-aware quick prompts */}
+          {/* 20. Horizontal Chip Scroller with edge fade mask */}
           {messages.length <= 2 ? (
-            <div className="flex flex-wrap gap-1.5 border-t border-border-default/70 bg-surface/60 px-3 py-2">
+            <div className="ios-chip-scroller border-t border-border-default/70 bg-surface/60 px-3 py-2">
               {quickPrompts.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   disabled={sending}
                   onClick={() => void sendMessage(prompt)}
-                  className="rounded-sm border border-border-strong/70 bg-surface-raised/80 px-2.5 py-1 text-left text-xs font-ui text-ink-secondary transition-colors hover:border-accent hover:text-ink-primary"
+                  className="ios-dock-item shrink-0 whitespace-nowrap rounded-sm border border-border-strong/70 bg-surface-raised/80 px-2.5 py-1 text-left text-xs font-ui text-ink-secondary transition-colors hover:border-accent hover:text-ink-primary"
                 >
                   {prompt}
                 </button>

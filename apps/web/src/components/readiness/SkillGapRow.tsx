@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { memo } from 'react';
 import type { SkillAssessmentDto } from '@internship-os/shared-types';
 import { formatConfidenceLabel, formatScore } from '../../lib/format';
 import { MiniSeal } from '../seal/Seal2D';
 import { Badge, ImportanceBadge } from '../ui/Badge';
 
-export function SkillGapRow({ skill }: { skill: SkillAssessmentDto }) {
+export const SkillGapRow = memo(function SkillGapRow({ skill }: { skill: SkillAssessmentDto }) {
   const isCore = skill.importance === 'CORE';
 
   return (
@@ -54,4 +54,4 @@ export function SkillGapRow({ skill }: { skill: SkillAssessmentDto }) {
       </div>
     </div>
   );
-}
+});

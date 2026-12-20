@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { memo } from 'react';
 import type { ProgressHistoryPointDto } from '@internship-os/shared-types';
 import { formatDateShort, formatScore } from '../../lib/format';
 
-export function ScoreTrendChart({ history }: { history: ProgressHistoryPointDto[] }) {
+export const ScoreTrendChart = memo(function ScoreTrendChart({ history }: { history: ProgressHistoryPointDto[] }) {
   if (history.length === 0) return null;
 
   const width = 640;
@@ -106,4 +106,4 @@ export function ScoreTrendChart({ history }: { history: ProgressHistoryPointDto[
       </svg>
     </div>
   );
-}
+});

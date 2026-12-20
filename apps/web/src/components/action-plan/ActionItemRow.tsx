@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Check, RotateCcw, X } from 'lucide-react';
 import type { ActionItemDto, ActionItemStatus } from '@internship-os/shared-types';
 import { Badge, ImportanceBadge } from '../ui/Badge';
 
-export function ActionItemRow({
+export const ActionItemRow = memo(function ActionItemRow({
   item,
   onStatusChange,
   readOnly = false,
@@ -97,4 +97,4 @@ export function ActionItemRow({
       </div>
     </div>
   );
-}
+});

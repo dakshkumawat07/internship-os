@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { memo, useEffect, useRef, useState } from 'react';
 import {
   Award,
   BookOpen,
   Code2,
+  Copy,
   ExternalLink,
   FolderGit2,
   Layers,
+  MoreVertical,
   Trash2,
   Trophy,
 } from 'lucide-react';
@@ -30,7 +32,7 @@ function TypeGlyph({ type }: { type: EvidenceType }) {
   }
 }
 
-export function EvidenceToken({
+export const EvidenceToken = memo(function EvidenceToken({
   evidence,
   onDelete,
   readOnly = false,
@@ -39,10 +41,34 @@ export function EvidenceToken({
   onDelete?: (evidenceId: string) => void;
   readOnly?: boolean;
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
   const firstSkill = evidence.skills[0];
   const depthPreview = firstSkill?.derivedPreview?.practicalDepth;
   const qualityPreview = firstSkill?.derivedPreview?.quality;
   const canonicalKey = evidence.artifactKeys[0]?.normalizedValue;
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('mousedown', onClickOutside);
+    return () => window.removeEventListener('mousedown', onClickOutside);
+  }, [menuOpen]);
+
+  const handleCopyKey = () => {
+    const value = evidence.sourceUrl ?? canonicalKey ?? evidence.title;
+    void navigator.clipboard?.writeText(value);
+    setCopied(true);
+    window.setTimeout(() => {
+      setCopied(false);
+      setMenuOpen(false);
+    }, 900);
+  };
 
   return (
     <article className="ios-liquid-glass ios-liquid-sheen flex h-full flex-col rounded-md p-5 ios-paper-grain transition-all duration-300 hover:border-border-strong">
@@ -128,17 +154,49 @@ export function EvidenceToken({
             </a>
           ) : null}
         </div>
-        {!readOnly && onDelete ? (
+        {/* 18. Kebab Pop quick-action menu */}
+        <div ref={menuRef} className="relative">
           <button
             type="button"
-            onClick={() => onDelete(evidence.id)}
-            aria-label={`Remove ${evidence.title}`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted hover:bg-status-error-bg hover:text-status-error"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={`Actions for ${evidence.title}`}
+            aria-expanded={menuOpen}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink-primary"
           >
-            <Trash2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            <MoreVertical className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
           </button>
-        ) : null}
+          {menuOpen ? (
+            <div
+              role="menu"
+              className="ios-kebab-pop ios-liquid-glass absolute bottom-10 right-0 z-20 min-w-[152px] rounded-md p-1 shadow-float"
+            >
+              <button
+                type="button"
+                role="menuitem"
+                onClick={handleCopyKey}
+                className="flex w-full items-center gap-2 rounded-sm px-2.5 py-2 text-left text-xs font-ui text-ink-primary hover:bg-surface-sunken"
+              >
+                <Copy className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.6} aria-hidden="true" />
+                <span>{copied ? 'Copied!' : 'Copy URL / key'}</span>
+              </button>
+              {!readOnly && onDelete ? (
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onDelete(evidence.id);
+                  }}
+                  className="flex w-full items-center gap-2 rounded-sm px-2.5 py-2 text-left text-xs font-ui text-status-error hover:bg-status-error-bg"
+                >
+                  <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+                  <span>Remove</span>
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
       </div>
     </article>
   );
-}
+});
