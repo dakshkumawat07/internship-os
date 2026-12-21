@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { GoogleSignInButton } from '../components/auth/GoogleSignInButton';
 import { TopNav } from '../components/layout/Layout';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Field';
@@ -72,6 +73,14 @@ export function LoginPage() {
               {submitting ? 'Logging in...' : 'Log in'}
             </Button>
           </form>
+
+          <div className="mt-5">
+            <GoogleSignInButton
+              text="signin_with"
+              onSuccess={(hasRole) => navigate(hasRole ? '/app' : '/onboarding')}
+              onError={(msg) => setError(msg)}
+            />
+          </div>
 
           <p className="mt-6 text-center text-sm text-ink-secondary">
             New here?{' '}
@@ -163,6 +172,14 @@ export function SignupPage() {
               {submitting ? 'Creating account...' : 'Create account'}
             </Button>
           </form>
+
+          <div className="mt-5">
+            <GoogleSignInButton
+              text="signup_with"
+              onSuccess={(hasRole) => navigate(hasRole ? '/app' : '/onboarding')}
+              onError={(msg) => setError(msg)}
+            />
+          </div>
 
           <p className="mt-6 text-center text-sm text-ink-secondary">
             Already have an account?{' '}

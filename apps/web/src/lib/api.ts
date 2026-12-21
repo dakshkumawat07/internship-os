@@ -143,6 +143,13 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload),
     }, false),
+  getGoogleAuthConfig: () =>
+    request<{ enabled: boolean; clientId: string | null }>('/auth/google/config', {}, false),
+  loginWithGoogle: (credential: string) =>
+    request<{ user: UserDto; profile: StudentProfileDto; tokens: AuthTokensDto }>('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ credential }),
+    }, false),
   logout: () => request<{ success: boolean }>('/auth/logout', { method: 'POST' }, false),
   me: () => request<{ user: UserDto; profile: StudentProfileDto }>('/auth/me'),
 

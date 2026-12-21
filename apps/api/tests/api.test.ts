@@ -100,4 +100,10 @@ describe('InternshipOS API', () => {
     expect(bad.status).toBe(400);
     expect(bad.body.error.code).toBe('VALIDATION_ERROR');
   });
+
+  it('GET /api/v1/auth/google/config returns safe public config', async () => {
+    const res = await request(app).get('/api/v1/auth/google/config');
+    expect(res.status).toBe(200);
+    expect(typeof res.body.enabled).toBe('boolean');
+  });
 });

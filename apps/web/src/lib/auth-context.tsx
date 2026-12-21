@@ -7,6 +7,7 @@ interface AuthContextValue {
   profile: StudentProfileDto | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<StudentProfileDto>;
+  loginWithGoogle: (credential: string) => Promise<StudentProfileDto>;
   signup: (email: string, password: string, fullName?: string) => Promise<StudentProfileDto>;
   logout: () => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -54,6 +55,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return data.profile;
   }, []);
 
+  const loginWithGoogle = useCallback(async (credential: string) => {
+    const data = await api.loginWithGoogle(credential);
+    storeTokens(data.tokens);
+    setUser(data.user);
+    setProfile(data.profile);
+    return data.profile;
+  }, []);
+
   const signup = useCallback(async (email: string, password: string, fullName?: string) => {
     const data = await api.signup({ email, password, fullName });
     storeTokens(data.tokens);
@@ -75,7 +84,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, profile, loading, login, signup, logout, refreshProfile, setProfile }}
+      value={{ user, profile, loading, login, loginWithGoogle, signup, logout, refreshProfile, setProfile }}
     >
       {children}
     </AuthContext.Provider>

@@ -20,6 +20,7 @@ const envSchema = z.object({
   FREEAI_API_KEY: z.string().trim().optional(),
   FREEAI_BASE_URL: z.string().url().default('https://www.freeai.com/api/v1'),
   FREEAI_MODEL: z.string().trim().min(1).default('auto/coding:free'),
+  GOOGLE_CLIENT_ID: z.string().trim().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);
