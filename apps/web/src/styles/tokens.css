@@ -1,13 +1,13 @@
 /* =============================================================================
- * InternshipOS Design Tokens — Light & Dark modes tuned to "The Mark"
- * Visual direction: Assay / Verification / Foundry (bone, obsidian, brass, copper)
+ * InternshipOS Design Tokens — Apple-inspired Rounded Liquid Glass (Light & Dark)
+ * Visual direction: Warm bone parchment, obsidian, brushed brass & copper
  * ============================================================================= */
 
 :root,
 html[data-theme='light'] {
   color-scheme: light;
 
-  /* Base locked tokens */
+  /* Base palette */
   --ios-color-primary: #22201d;
   --ios-color-secondary: #9c7a44;
   --ios-color-accent: #b5651d;
@@ -26,8 +26,8 @@ html[data-theme='light'] {
   --ios-bg-surface: #e3dccc;
   --ios-bg-surface-raised: #faf8f2;
   --ios-bg-surface-sunken: #dad2be;
-  --ios-border-default: #d7cfbc;
-  --ios-border-strong: #b8af9e;
+  --ios-border-default: rgba(33, 30, 26, 0.12);
+  --ios-border-strong: rgba(33, 30, 26, 0.22);
   --ios-text-primary: #211e1a;
   --ios-text-secondary: #4a453d;
   --ios-text-muted: #6e6558;
@@ -55,19 +55,19 @@ html[data-theme='light'] {
   --ios-error-bg: #f3e2de;
   --ios-error-border: #d9a79d;
 
-  /* Elevation (emboss + single float shadow) */
-  --ios-emboss-raised: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
-  --ios-emboss-inset: inset 0 -1px 0 rgba(255, 255, 255, 0.3), inset 0 1px 0 rgba(0, 0, 0, 0.18);
-  --ios-shadow-float: 0 8px 24px rgba(34, 32, 29, 0.18);
+  /* Apple-style soft elevation */
+  --ios-emboss-raised: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 8px 28px rgba(34, 32, 29, 0.08);
+  --ios-emboss-inset: inset 0 1px 2px rgba(34, 32, 29, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+  --ios-shadow-float: 0 20px 48px rgba(34, 32, 29, 0.18), 0 4px 12px rgba(34, 32, 29, 0.08);
 
-  /* Radii (max 8px everywhere) */
+  /* Apple continuous rounded radii */
   --ios-radius-none: 0px;
-  --ios-radius-sm: 2px;
-  --ios-radius-md: 4px;
-  --ios-radius-lg: 8px;
+  --ios-radius-sm: 14px;
+  --ios-radius-md: 22px;
+  --ios-radius-lg: 30px;
 
-  /* Motion curve */
-  --ios-ease-strike: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Smooth Apple spring easing */
+  --ios-ease-strike: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Warm obsidian dark mode — same foundry/assay identity */
@@ -91,8 +91,8 @@ html[data-theme='dark'] {
   --ios-bg-surface: #22201d;
   --ios-bg-surface-raised: #2a2723;
   --ios-bg-surface-sunken: #1c1a17;
-  --ios-border-default: #3a352f;
-  --ios-border-strong: #524b42;
+  --ios-border-default: rgba(237, 231, 220, 0.12);
+  --ios-border-strong: rgba(237, 231, 220, 0.24);
   --ios-text-primary: #ede7dc;
   --ios-text-secondary: #d4cbb9;
   --ios-text-muted: #b0a593;
@@ -118,7 +118,7 @@ html[data-theme='dark'] {
   --ios-error-bg: #33201d;
   --ios-error-border: #873f36;
 
-  --ios-emboss-raised: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
-  --ios-emboss-inset: inset 0 -1px 0 rgba(255, 255, 255, 0.05), inset 0 1px 0 rgba(0, 0, 0, 0.4);
-  --ios-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --ios-emboss-raised: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --ios-emboss-inset: inset 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --ios-shadow-float: 0 24px 56px rgba(0, 0, 0, 0.55), 0 6px 18px rgba(0, 0, 0, 0.32);
 }

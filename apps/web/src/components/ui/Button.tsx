@@ -38,7 +38,7 @@ export function Button({
       type={type}
       disabled={disabled}
       className={[
-        'inline-flex items-center justify-center gap-2 rounded-sm font-ui font-medium transition-colors duration-150 ease-out whitespace-nowrap',
+        'inline-flex items-center justify-center gap-2 rounded-full font-ui font-medium transition-all duration-200 ease-out active:scale-[0.97] whitespace-nowrap',
         disabled
           ? 'bg-disabled-bg text-disabled-text border border-border-strong cursor-not-allowed'
           : variantClasses[variant],

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ShieldCheck } from 'lucide-react';
 import { api, ApiClientError } from '../../lib/api';
 import { useAuth } from '../../lib/auth-context';
 import { useTheme } from '../../lib/theme-context';
@@ -20,6 +21,7 @@ declare global {
               width?: number;
               text?: 'continue_with' | 'signin_with' | 'signup_with';
               shape?: 'rectangular' | 'pill';
+              logo_alignment?: 'left' | 'center';
             }
           ) => void;
         };
@@ -113,12 +115,14 @@ export function GoogleSignInButton({
           },
         });
 
+        const containerWidth = buttonRef.current.parentElement?.clientWidth || 340;
         window.google.accounts.id.renderButton(buttonRef.current, {
           theme: theme === 'dark' ? 'filled_black' : 'outline',
           size: 'large',
-          width: Math.min(340, buttonRef.current.parentElement?.clientWidth || 320),
+          width: Math.min(360, Math.max(240, containerWidth - 16)),
           text,
-          shape: 'rectangular',
+          shape: 'pill',
+          logo_alignment: 'left',
         });
 
         setReady(true);
@@ -136,15 +140,23 @@ export function GoogleSignInButton({
     <div className="space-y-4">
       <div className="flex items-center gap-3">
         <span className="h-px flex-1 bg-border-default" aria-hidden="true" />
-        <span className="text-xs font-ui text-ink-muted">or</span>
+        <span className="text-xs font-ui text-ink-muted">or continue with</span>
         <span className="h-px flex-1 bg-border-default" aria-hidden="true" />
       </div>
-      <div
-        ref={buttonRef}
-        className={`flex min-h-[44px] w-full justify-center transition-opacity duration-200 ${
-          ready ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
+
+      <div className="rounded-full border border-border-default bg-surface-raised/85 p-1.5 shadow-sm backdrop-blur-md transition-all duration-200 hover:border-border-strong hover:shadow-md">
+        <div
+          ref={buttonRef}
+          className={`flex min-h-[44px] w-full items-center justify-center overflow-hidden rounded-full transition-opacity duration-300 ${
+            ready ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      </div>
+
+      <p className="flex items-center justify-center gap-1.5 text-[11px] font-ui text-ink-muted">
+        <ShieldCheck className="h-3.5 w-3.5 text-status-success" strokeWidth={1.7} aria-hidden="true" />
+        <span>Verified Google OAuth 2.0 sign-in</span>
+      </p>
     </div>
   );
 }

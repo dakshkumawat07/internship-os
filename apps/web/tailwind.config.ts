@@ -61,9 +61,12 @@ const config: Config = {
       },
       borderRadius: {
         none: '0px',
-        sm: '2px',
-        md: '4px',
-        lg: '8px',
+        sm: '14px',
+        md: '22px',
+        lg: '30px',
+        xl: '34px',
+        '2xl': '38px',
+        full: '9999px',
       },
       boxShadow: {
         'emboss-raised': 'var(--ios-emboss-raised)',

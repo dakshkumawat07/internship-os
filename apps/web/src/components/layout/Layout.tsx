@@ -73,7 +73,7 @@ export function TopNav({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
   // 2. Bubble Tab Bar active pill + 13. Dock Magnify hover
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     [
-      'ios-dock-item inline-flex min-h-[38px] items-center rounded-sm px-3 text-sm font-ui font-medium transition-all duration-200',
+      'ios-dock-item inline-flex min-h-[38px] items-center rounded-full px-3.5 text-sm font-ui font-medium transition-all duration-200',
       isActive
         ? isDark
           ? 'bg-accent/20 text-ink-on-dark border border-accent/60'
@@ -140,7 +140,7 @@ export function TopNav({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
               onClick={() => setPaletteOpen(true)}
               aria-label="Open command palette"
               className={[
-                'ios-dock-item hidden lg:inline-flex h-10 items-center gap-2 rounded-sm border px-2.5 text-xs font-ui transition-colors',
+                'ios-dock-item hidden lg:inline-flex h-10 items-center gap-2 rounded-full border px-3.5 text-xs font-ui transition-colors',
                 isDark
                   ? 'border-ink-on-dark-muted/35 text-ink-on-dark-muted hover:border-accent hover:text-ink-on-dark'
                   : 'border-border-strong bg-surface-raised/60 text-ink-muted hover:border-accent hover:text-ink-primary',

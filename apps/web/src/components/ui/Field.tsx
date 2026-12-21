@@ -37,7 +37,7 @@ function FieldWrapper({ id, label, required, helperText, error, children }: Fiel
 }
 
 const fieldControlClasses =
-  'w-full rounded-md border bg-surface-sunken px-3 py-2.5 text-sm text-ink-primary shadow-emboss-inset placeholder:text-ink-muted transition-colors duration-150 focus:border-accent focus:outline-none min-h-[44px]';
+  'w-full rounded-full border bg-surface-sunken/85 px-4 py-2.5 text-sm text-ink-primary shadow-emboss-inset placeholder:text-ink-muted transition-all duration-200 focus:border-accent focus:bg-surface-raised focus:outline-none min-h-[46px]';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string;
@@ -91,7 +91,7 @@ export function Textarea({
         aria-invalid={Boolean(error)}
         className={[
           fieldControlClasses,
-          'min-h-[88px] resize-y',
+          'rounded-md min-h-[96px] resize-y py-3',
           error ? 'border-status-error' : 'border-border-default',
           className,
         ].join(' ')}

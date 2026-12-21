@@ -170,15 +170,13 @@ export function MiniSeal({ score, isCoreGateTrigger = false }: { score: number; 
  */
 export function SealGlyph({ dark = false }: { dark?: boolean }) {
   return (
-    <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
-      <rect
-        x="2"
-        y="2"
-        width="20"
-        height="20"
-        rx="2"
-        fill={dark ? '#22201D' : '#FAF8F2'}
-        stroke={dark ? '#9C7A44' : '#22201D'}
+    <svg width={26} height={26} viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
+      <circle
+        cx="12"
+        cy="12"
+        r="10"
+        fill={dark ? '#22201D' : 'var(--ios-bg-surface-raised)'}
+        stroke={dark ? '#9C7A44' : 'var(--ios-color-primary)'}
         strokeWidth="1.5"
       />
       <polygon points="12,6 17,12 12,18 7,12" fill="none" stroke="#B5651D" strokeWidth="1.6" />

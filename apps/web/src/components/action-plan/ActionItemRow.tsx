@@ -27,7 +27,7 @@ export const ActionItemRow = memo(function ActionItemRow({
       <div className="flex items-start gap-3">
         <div
           className={[
-            'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-sm border',
+            'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border',
             isCompleted
               ? 'border-status-success bg-status-success-bg text-status-success'
               : 'border-border-strong bg-surface-raised text-ink-muted',

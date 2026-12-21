@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -101,9 +101,11 @@ describe('InternshipOS critical components', () => {
     const toggle = screen.getAllByRole('button', { name: /Switch to (dark|light) mode/ })[0];
     const before = document.documentElement.getAttribute('data-theme');
     await user.click(toggle);
-    const after = document.documentElement.getAttribute('data-theme');
-    expect(after).not.toBe(before);
-    expect(['light', 'dark']).toContain(after);
+    await waitFor(() => {
+      const after = document.documentElement.getAttribute('data-theme');
+      expect(after).not.toBe(before);
+      expect(['light', 'dark']).toContain(after);
+    });
   });
 
   it('opens and closes the animated Assay AI assistant panel', async () => {

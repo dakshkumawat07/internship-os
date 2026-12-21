@@ -265,15 +265,15 @@ export function AIAssistantWidget() {
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? 'Close AI assistant' : 'Open Assay AI assistant'}
         aria-expanded={open}
-        className="ios-ai-fab ios-liquid-glass-dark ios-liquid-sheen group relative flex h-14 items-center gap-2.5 rounded-lg border border-accent/60 px-4 text-ink-on-dark shadow-float"
+        className="ios-ai-fab ios-liquid-glass-dark ios-liquid-sheen group relative flex h-14 items-center gap-2.5 rounded-full border border-accent/60 px-4 text-ink-on-dark shadow-float"
       >
         {!open ? (
           <span
             aria-hidden="true"
-            className="ios-ai-orb-pulse pointer-events-none absolute inset-0 rounded-lg border border-accent/70"
+            className="ios-ai-orb-pulse pointer-events-none absolute inset-0 rounded-full border border-accent/70"
           />
         ) : null}
-        <span className="relative flex h-7 w-7 items-center justify-center rounded-sm bg-accent text-ink-on-dark transition-transform duration-300 group-hover:rotate-12">
+        <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-accent text-ink-on-dark transition-transform duration-300 group-hover:rotate-12">
           {open ? (
             <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           ) : (

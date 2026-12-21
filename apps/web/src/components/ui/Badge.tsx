@@ -25,7 +25,7 @@ export function Badge({
   return (
     <span
       className={[
-        'inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-xs font-ui font-medium',
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-ui font-medium',
         toneClasses[tone],
         className,
       ].join(' ')}

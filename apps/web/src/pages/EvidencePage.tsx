@@ -93,7 +93,7 @@ export function EvidencePage() {
                   aria-selected={active}
                   onClick={() => setFilter(tab)}
                   className={[
-                    'ios-dock-item shrink-0 rounded-sm px-3 py-1.5 text-sm font-ui font-medium transition-all duration-200',
+                    'ios-dock-item shrink-0 rounded-full px-4 py-1.5 text-sm font-ui font-medium transition-all duration-200',
                     active
                       ? 'border border-accent/60 bg-accent/15 text-ink-primary'
                       : 'border border-transparent text-ink-muted hover:text-ink-primary',
